@@ -6,7 +6,7 @@ Pretrained ApexGPT checkpoints are distributed separately on Zenodo:
 
 - https://zenodo.org/records/19597375
 
-This GitLab repository keeps the public codebase small and focuses on:
+This repository keeps the public codebase small and focuses on:
 
 - ApexGPT training and generation scripts in `code/apexgpt/`
 - manuscript-linked processed training data in `data/training/`
@@ -16,16 +16,20 @@ This GitLab repository keeps the public codebase small and focuses on:
 
 ## Repository layout
 
-- `code/apexgpt/`
-  ApexGPT training and generation code
-- `data/training/`
-  processed AMP and MDH training/test sequence files
-- `data/results/`
-  manuscript-linked result tables retained from the source project
-- `data/demo/smoke_generation/`
-  expected CSV outputs from the verified small generation use case
-- `env/environment.yml`
-  pinned Conda environment exported from the manuscript code directory
+Each directory has its own README describing what every file in it does.
+
+| Directory | Contents | Per-folder guide |
+|---|---|---|
+| `code/apexgpt/` | ApexGPT training and generation code | [README](code/apexgpt/README.md) |
+| `data/` | training sequences, generated sequences, predictor outputs, smoke-test expectations | [README](data/README.md) |
+| `scripts/` | base-model download and release-packaging helpers | [README](scripts/README.md) |
+| `env/` | pinned Conda environment | [README](env/README.md) |
+| `resources/` | reference copy of the ProGen2 tokenizer | [README](resources/README.md) |
+| `external/` | third-party code and data for the MDH task | [README](external/GPT_protein_design/README.md) |
+| `licenses/` | licences for redistributed third-party components | [README](licenses/README.md) |
+
+Start with [`REPRODUCING.md`](REPRODUCING.md) to go from a fresh clone to every
+metric reported in Fig. 1d and Supplementary Tables 1 and 2.
 
 ## Installation
 
@@ -145,7 +149,7 @@ python main_MDH_EMA.py config_MDH_EMA.json
 ## Notes
 
 - This repository intentionally does not bundle the large pretrained checkpoints
-- The public pretrained model release is hosted on Zenodo rather than in GitLab
+- The public pretrained model release is hosted on Zenodo rather than in this repository
 - The included smoke-test outputs are meant to provide a lightweight validation target for reviewers and users
 
 ## Reproducing the benchmarking results
